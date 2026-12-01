@@ -255,7 +255,8 @@ export async function initMold(container) {
   const resize = () => {
     W = window.innerWidth;
     H = window.innerHeight;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    // En móvil se limita la resolución del lienzo para no castigar la batería
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, W < 720 ? 1.5 : 2));
     renderer.setSize(W, H, false);
     camera.left = 0;
     camera.right = W;
@@ -278,6 +279,8 @@ export async function initMold(container) {
     st.tiltY += (st.pointerX * 0.25 - st.tiltY) * ease;
 
     const frame = cubeFrame();
+
+    st.cubeOnScreen = frame.rect.bottom > 0 && frame.rect.top < H;
 
     // Regreso: si te alejaste y el cubo vuelve a estar en pantalla, las piezas regresan
     if (st.target === 0 && !reduce) {
@@ -349,7 +352,9 @@ export async function initMold(container) {
     last = now;
     update(dt);
     renderer.render(scene, camera);
-    if (!reduce && !document.hidden) raf = requestAnimationFrame(frame);
+    // Cubo armado y fuera de pantalla: no hace falta seguir dibujando; el scroll vuelve a encender el bucle
+    const idle = st.target === 1 && st.assembled > 0.999 && !st.cubeOnScreen && !st.dragging;
+    if (!reduce && !document.hidden && !idle) raf = requestAnimationFrame(frame);
   };
 
   function schedule() {

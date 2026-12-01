@@ -47,7 +47,7 @@ export function initBubbles(root) {
   const measure = () => {
     W = field.clientWidth;
     H = field.clientHeight;
-    R = Math.round(Math.max(38, Math.min(66, Math.min(W, H) * 0.115)));
+    R = Math.round(Math.max(34, Math.min(66, Math.min(W, H) * 0.115)));
   };
 
   // Colocación inicial sin solapes (muestreo aleatorio)

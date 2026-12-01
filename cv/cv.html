@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>CV · Miguel Angel Chavarria Coronado</title>
+  <meta name="author" content="Miguel Angel Chavarria Coronado" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:wght@700;800;900&family=Inclusive+Sans:wght@400;500;600&family=Azeret+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    @page { size: A4; margin: 0; }
+
+    :root {
+      --ink: #191a18;
+      --paper: #e9e7df;
+      --orange: #ff5b35;
+      --acid: #d7ef72;
+      --muted: #6f6e66;
+      --line: rgba(25, 26, 24, .16);
+      --display: "Anybody", "Arial Black", sans-serif;
+      --body: "Inclusive Sans", system-ui, sans-serif;
+      --mono: "Azeret Mono", ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #bdbab0; }
+    body {
+      font-family: var(--body);
+      font-size: 9pt;
+      line-height: 1.38;
+      color: var(--ink);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    @media screen {
+      body { display: flex; justify-content: center; padding: 24px 0; }
+      .page { box-shadow: 0 10px 40px rgba(0, 0, 0, .25); }
+    }
+
+    .page {
+      width: 210mm;
+      height: 297mm;
+      overflow: hidden;
+      background: var(--paper);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Encabezado: naranja, nombre grande y foto, como en el portafolio */
+    .top {
+      position: relative;
+      height: 66mm;
+      flex: none;
+      padding: 12mm 12mm 0;
+      background: var(--orange);
+      color: var(--ink);
+    }
+    .kicker {
+      font-family: var(--mono);
+      font-size: 7.5pt;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin-top: 4mm;
+      font-family: var(--display);
+      font-weight: 900;
+      font-size: 36pt;
+      line-height: .9;
+      letter-spacing: -.02em;
+      text-transform: uppercase;
+    }
+    h1 span { display: block; }
+    h1 span + span { color: var(--paper); }
+    .tagline {
+      margin-top: 5mm;
+      max-width: 105mm;
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 11pt;
+      line-height: 1.15;
+    }
+    .photo {
+      position: absolute;
+      top: 10mm;
+      right: 12mm;
+      width: 46mm;
+      height: 46mm;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2.2mm solid var(--paper);
+    }
+    .photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; display: block; }
+
+    /* Pipeline del sitio: construir → verificar → desplegar */
+    .pipe {
+      position: absolute;
+      left: 12mm;
+      right: 12mm;
+      bottom: 8mm;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4mm;
+    }
+    .pipe div {
+      border-top: 1.4pt solid var(--ink);
+      padding-top: 2mm;
+      font-family: var(--mono);
+      font-size: 7pt;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    .pipe strong {
+      display: block;
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 11pt;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .body {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 66mm 1fr;
+      min-height: 0;
+    }
+
+    /* Columna izquierda: tinta */
+    .side {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 8mm 7mm 6mm 10mm;
+    }
+    .side h2 { color: var(--acid); }
+    .side .block + .block { margin-top: 6mm; }
+    .side ul { list-style: none; }
+    .side li { margin-bottom: 1.6mm; }
+    .side .label { font-family: var(--mono); font-size: 7.5pt; color: #b9b8ae; }
+    .side .group { margin-top: 2mm; }
+    .side .group strong { display: block; font-size: 8pt; color: var(--paper); font-weight: 600; }
+    .side .group span { color: #c9c8bf; font-size: 8.4pt; }
+    .side a { color: var(--paper); text-decoration: none; word-break: break-all; }
+    .chip {
+      display: inline-block;
+      margin: 0 1.4mm 1.6mm 0;
+      padding: .6mm 2.2mm;
+      border: .5pt solid rgba(233, 231, 223, .35);
+      border-radius: 99px;
+      font-family: var(--mono);
+      font-size: 7.4pt;
+    }
+
+    h2 {
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 7.6pt;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      margin-bottom: 2.6mm;
+    }
+
+    /* Columna principal: papel */
+    .main {
+      padding: 8mm 10mm 6mm 9mm;
+      min-width: 0;
+    }
+    .main h2 {
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 2.5mm;
+    }
+    .main h2::after {
+      content: "";
+      flex: 1;
+      height: 1.2pt;
+      background: var(--orange);
+    }
+    .main .block + .block { margin-top: 6mm; }
+    .profile { font-size: 9.2pt; line-height: 1.45; }
+
+    .job + .job,
+    .edu + .edu,
+    .proj + .proj { margin-top: 3.6mm; }
+    .job-head { display: flex; justify-content: space-between; gap: 4mm; align-items: baseline; }
+    .job-role {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 10pt;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+    .job-when {
+      font-family: var(--mono);
+      font-size: 7.4pt;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .job-org { font-size: 8.6pt; color: var(--muted); margin-top: .6mm; }
+    .job ul { margin-top: 1.4mm; list-style: none; }
+    .job li {
+      position: relative;
+      padding-left: 4mm;
+      margin-bottom: .7mm;
+      font-size: 8.8pt;
+    }
+    .job li::before {
+      content: "▹";
+      position: absolute;
+      left: 0;
+      color: var(--orange);
+    }
+    .job .hito {
+      display: inline-block;
+      margin-top: 1mm;
+      padding: .4mm 2mm;
+      background: var(--acid);
+      border-radius: 99px;
+      font-family: var(--mono);
+      font-size: 7pt;
+    }
+
+    .proj {
+      padding-left: 3.5mm;
+      border-left: 1.6pt solid var(--orange);
+    }
+    .proj strong { font-family: var(--display); font-weight: 800; font-size: 9.4pt; text-transform: uppercase; }
+    .proj p { font-size: 8.6pt; margin-top: .4mm; }
+
+    .edu-row { display: flex; justify-content: space-between; gap: 4mm; align-items: baseline; }
+    .edu-row strong { font-weight: 600; font-size: 9.2pt; }
+    .edu-row span { font-family: var(--mono); font-size: 7.4pt; color: var(--muted); white-space: nowrap; }
+    .edu p { font-size: 8.5pt; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="top">
+      <p class="kicker">Ingeniero de Sistemas · Full Stack · DevOps · QA</p>
+      <h1><span>Miguel Angel</span><span>Chavarria Coronado</span></h1>
+      <p class="tagline">Construyo software, lo pruebo y lo llevo a producción.</p>
+      <div class="photo"><img src="../assets/profile-miguel.png" alt="Miguel Angel Chavarria Coronado" /></div>
+      <div class="pipe" aria-hidden="true">
+        <div><strong>01 Construir</strong>Full Stack · Backend · Móvil</div>
+        <div><strong>02 Verificar</strong>QA con Jira y Zephyr · 0 regresiones</div>
+        <div><strong>03 Desplegar</strong>VPS Linux · Dokploy · Docker</div>
+      </div>
+    </header>
+
+    <div class="body">
+      <aside class="side">
+        <div class="block">
+          <h2>Contacto</h2>
+          <ul>
+            <li>+591 65000711</li>
+            <li>miguelangelchavarriacoronado@gmail.com</li>
+            <li>Santa Cruz, Bolivia · Licencia categoría M</li>
+            <li><a href="https://mikishan65.github.io/Portafolio/">mikishan65.github.io/Portafolio</a></li>
+            <li><a href="https://github.com/Mikishan65">github.com/Mikishan65</a></li>
+            <li><a href="https://www.linkedin.com/in/miguel-chavarria-2ba25429b/">linkedin.com/in/miguel-chavarria-2ba25429b</a></li>
+          </ul>
+        </div>
+
+        <div class="block">
+          <h2>Habilidades</h2>
+          <div class="group"><strong>Backend</strong><span>Python · PHP (MVC, Laravel) · Java (Spring Boot) · Node.js · Django · .NET / C#</span></div>
+          <div class="group"><strong>Frontend y móvil</strong><span>JavaScript · TypeScript · React · Angular · React Native (Expo)</span></div>
+          <div class="group"><strong>Datos</strong><span>PostgreSQL · MySQL · SQL Server · SQLite</span></div>
+          <div class="group"><strong>DevOps y redes</strong><span>Linux · VPS · Docker · Dokploy · DNS y SSL · Cisco CCNA 1-3</span></div>
+          <div class="group"><strong>QA</strong><span>Pruebas funcionales · Matrices de prueba · Jira · Zephyr</span></div>
+          <div class="group"><strong>Metodologías</strong><span>Scrum · Kanban · Git / GitHub</span></div>
+        </div>
+
+        <div class="block">
+          <h2>Idiomas</h2>
+          <ul>
+            <li><strong>Español</strong> · nativo</li>
+            <li><strong>Inglés</strong> · intermedio (formación universitaria avanzada)</li>
+          </ul>
+        </div>
+
+        <div class="block">
+          <h2>Certificaciones</h2>
+          <ul>
+            <li><strong>Cisco</strong> · CCNAv7: Introduction to Networks · 2023</li>
+            <li><strong>Cisco</strong> · JavaScript Essentials 1 · 2024</li>
+            <li><strong>Cisco · Python Institute</strong> · Fundamentos de Python 1 · 2025</li>
+            <li><strong>Cisco</strong> · IT Essentials: PC Hardware and Software · 2022</li>
+            <li><strong>DATEC Ltda.</strong> · Pasantía en Control de Calidad de Software · 2025</li>
+            <li><strong>UAGRM</strong> · Análisis clínicos, 40 h · 2025</li>
+          </ul>
+        </div>
+      </aside>
+
+      <main class="main">
+        <div class="block">
+          <h2>Perfil</h2>
+          <p class="profile">Ingeniero de Sistemas egresado de la UDI, con defensa de grado aprobada con 89/100 (Distinguido). Desarrollo aplicaciones web y móviles, administro servidores VPS y llevo proyectos a producción con Dokploy, Docker y Git. Me sumo a equipos de software, QA o DevOps, y ayudo a desplegar proyectos de forma estable.</p>
+        </div>
+
+        <div class="block">
+          <h2>Experiencia</h2>
+
+          <article class="job">
+            <div class="job-head"><span class="job-role">Desarrollador de Software / DevOps</span><span class="job-when">Mar – Nov 2026</span></div>
+            <p class="job-org">Freelance · Proyectos en producción (ccepcoin.tech) · Santa Cruz</p>
+            <ul>
+              <li>Despliegue y mantenimiento de aplicaciones web en VPS Linux con Dokploy, Docker y SSL, con 99.98% de disponibilidad.</li>
+              <li>Configuración de dominios, subdominios, DNS y certificados SSL/HTTPS.</li>
+              <li>Gestión de versiones y despliegues con Git/GitHub, con soporte continuo en producción.</li>
+            </ul>
+          </article>
+
+          <article class="job">
+            <div class="job-head"><span class="job-role">Pasante de Desarrollo</span><span class="job-when">Jun – Dic 2025</span></div>
+            <p class="job-org">Sofia MamaYaTech · Santa Cruz</p>
+            <ul>
+              <li>Desarrollo iterativo en equipo con Scrum: sprints, documentación técnica y entregas por iteración.</li>
+              <li>Colaboración en módulos corporativos de software.</li>
+            </ul>
+          </article>
+
+          <article class="job">
+            <div class="job-head"><span class="job-role">Pasante QA · Control de Calidad</span><span class="job-when">Dic 2024 – Mar 2025</span></div>
+            <p class="job-org">DATEC Ltda. · Santa Cruz</p>
+            <ul>
+              <li>Pruebas funcionales y gestión de incidencias en Jira y Zephyr.</li>
+              <li>Propuesta de mejoras de calidad y buenas prácticas de testing. Certificado oficial de pasantía.</li>
+            </ul>
+          </article>
+
+          <article class="job">
+            <div class="job-head"><span class="job-role">Pasante de Desarrollo</span><span class="job-when">Jul – Nov 2024</span></div>
+            <p class="job-org">Hospital Oncológico Boliviano · Santa Cruz</p>
+            <ul>
+              <li>Módulo de seguimiento de flujo documental en arquitectura MVC, en uso real por el personal.</li>
+              <li>Soporte técnico continuo y pruebas funcionales en entorno operativo.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="block">
+          <h2>Proyectos destacados</h2>
+          <div class="proj">
+            <strong>Aymara-Voz: Traductor IA en tiempo real</strong>
+            <p>Proyecto de grado de la licenciatura (UDI, 2026).</p>
+          </div>
+          <div class="proj">
+            <strong>CCEP Coin · Infraestructura y producción</strong>
+            <p>Plataforma web en VPS Linux con Dokploy, DNS, SSL y CI con Git (ccepcoin.tech).</p>
+          </div>
+          <div class="proj">
+            <strong>App Match para mascotas</strong>
+            <p>Aplicación móvil en React Native y Firebase: perfiles, chat en tiempo real y geolocalización.</p>
+          </div>
+        </div>
+
+        <div class="block">
+          <h2>Formación</h2>
+          <div class="edu">
+            <div class="edu-row"><strong>Licenciatura en Ingeniería de Sistemas</strong><span>2022 – 2026</span></div>
+            <p>Universidad para el Desarrollo y la Innovación (UDI) · Defensa aprobada con 89/100 (Distinguido) · Plan 360, 54 materias aprobadas</p>
+          </div>
+          <div class="edu" style="margin-top: 3mm;">
+            <div class="edu-row"><strong>Bachiller en Humanidades</strong><span>2021</span></div>
+            <p>Unidad Educativa Boliviano Holandés · Santa Cruz</p>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

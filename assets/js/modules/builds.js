@@ -11,14 +11,25 @@ function splitChars(el) {
   const walk = (node) => {
     [...node.childNodes].forEach((child) => {
       if (child.nodeType === Node.TEXT_NODE) {
+        // Cada palabra va en un bloque sin saltos: así las letras no se parten en móvil
         const frag = document.createDocumentFragment();
-        [...child.textContent].forEach((ch) => {
-          const span = document.createElement("span");
-          span.className = "ch";
-          span.setAttribute("aria-hidden", "true");
-          span.textContent = ch === " " ? " " : ch;
-          frag.appendChild(span);
-          chars.push(span);
+        child.textContent.split(/(\s+)/).forEach((token) => {
+          if (!token) return;
+          if (/^\s+$/.test(token)) {
+            frag.appendChild(document.createTextNode(" "));
+            return;
+          }
+          const word = document.createElement("span");
+          word.className = "wd";
+          [...token].forEach((ch) => {
+            const span = document.createElement("span");
+            span.className = "ch";
+            span.setAttribute("aria-hidden", "true");
+            span.textContent = ch;
+            word.appendChild(span);
+            chars.push(span);
+          });
+          frag.appendChild(word);
         });
         child.replaceWith(frag);
       } else if (child.nodeType === Node.ELEMENT_NODE) {
@@ -55,7 +66,14 @@ function buildProyectos(section) {
   anime
     .timeline({ easing: EASE })
     .add({ targets: chars, opacity: [0, 1], translateY: [22, 0], duration: 600, delay: anime.stagger(20) })
-    .add({ targets: section.querySelectorAll(".work"), opacity: [0, 1], translateY: [18, 0], duration: 650, delay: anime.stagger(90) }, "-=300")
+    .add({
+      targets: section.querySelectorAll(".fan-card"),
+      opacity: [0, 1],
+      translateY: [70, 0],
+      scale: [0.9, 1],
+      duration: 800,
+      delay: anime.stagger(70, { from: "center" })
+    }, "-=300")
     .add({
       targets: section.querySelectorAll(".bubble-body"),
       opacity: [0, 1],

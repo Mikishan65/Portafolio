@@ -18,6 +18,7 @@ initMold();
 initBubbles(document);
 initCopyEmail();
 initProjectDialog();
+initLiveStatus();
 setCurrentYear();
 
 function setCurrentYear() {
@@ -62,6 +63,26 @@ function initMold() {
   import("./modules/mold3d.js")
     .then((mod) => mod.initMold(container))
     .catch(() => container.remove());
+}
+
+// Estado de cada servicio en vivo: si el servidor responde a una petición desde el navegador.
+// Es una comprobación básica: no lee datos del servidor ni garantiza que la app funcione por dentro.
+function initLiveStatus() {
+  document.querySelectorAll("[data-ping]").forEach((win) => {
+    const dot = win.querySelector(".live-dot");
+    const label = win.querySelector(".live-state");
+    const set = (state, text) => {
+      if (dot) dot.dataset.state = state;
+      if (label) label.textContent = text;
+    };
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 6000);
+    fetch(win.dataset.ping, { mode: "no-cors", cache: "no-store", signal: controller.signal })
+      .then(() => set("online", "Responde"))
+      .catch(() => set("offline", "Sin respuesta"))
+      .finally(() => clearTimeout(timer));
+  });
 }
 
 function initCopyEmail() {

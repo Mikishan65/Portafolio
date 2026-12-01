@@ -92,6 +92,17 @@ export const experienceEntries = [
     period: "Noviembre 2026",
     location: "Santa Cruz, Bolivia",
     summary: "Defensa del proyecto de grado «Aymara-Voz: Traductor IA en tiempo real» aprobada con 89/100 (Distinguido).",
+    solution: {
+      problem: "Traducir entre aymara y español boliviano sin depender de internet, y poder hablar y escuchar la traducción.",
+      steps: [
+        "Traducción local offline a partir de un diccionario y un corpus propio. La app consulta primero esta base.",
+        "Mejora opcional con el modelo NLLB (Hugging Face) y respaldo opcional de Google Translate cuando hay conexión.",
+        "Si los servicios externos no responden, la app vuelve a la traducción local sin interrumpir al usuario.",
+        "Voz: reconocimiento para dictar y síntesis para leer la traducción en voz alta."
+      ],
+      result: "Defensa de grado aprobada con 89/100 (Distinguido).",
+      links: []
+    },
     tasks: [],
     tags: ["Proyecto de grado", "IA", "UDI"]
   },
@@ -102,6 +113,17 @@ export const experienceEntries = [
     role: "Desarrollador de Software / DevOps Freelance",
     company: "Proyectos en Producción (ccepcoin.tech)",
     summary: "Despliegue y mantenimiento de aplicaciones web en VPS Linux con Dokploy, Docker y SSL. Disponibilidad del 99.98%.",
+    solution: {
+      problem: "Llevar una plataforma web a producción con dominio, HTTPS y despliegues repetibles.",
+      steps: [
+        "Servidor VPS Linux con Dokploy y Docker para administrar los despliegues.",
+        "Dominio, subdominios, registros DNS y certificados SSL/HTTPS con Let's Encrypt.",
+        "Código versionado en Git/GitHub y despliegue continuo desde el repositorio.",
+        "Mantenimiento y soporte del sitio en producción."
+      ],
+      result: "Disponibilidad del 99.98% en producción.",
+      links: [{ label: "Ver sitio en vivo", url: "https://ccepcoin.tech/" }]
+    },
     badge: "Producción & Cloud VPS",
     period: "Marzo 2026 – Noviembre 2026",
     location: "Santa Cruz, Bolivia",
@@ -122,6 +144,16 @@ export const experienceEntries = [
     role: "Pasante de Desarrollo",
     company: "Sofia MamaYaTech",
     summary: "Desarrollo iterativo en equipo con Scrum: sprints, documentación y módulos corporativos.",
+    solution: {
+      problem: "Entregar módulos corporativos de software de forma iterativa, siguiendo los estándares de la empresa.",
+      steps: [
+        "Participación en sprints de Scrum: planificación y entregas iterativas.",
+        "Lectura analítica de la documentación técnica y de los estándares empresariales.",
+        "Colaboración en equipo para construir y optimizar módulos corporativos."
+      ],
+      result: "Entregables cumplidos sprint a sprint con el equipo multidisciplinario.",
+      links: []
+    },
     badge: "Desarrollo Ágil & Scrum",
     period: "Junio 2025 – Diciembre 2025",
     location: "Santa Cruz, Bolivia",
@@ -140,6 +172,16 @@ export const experienceEntries = [
     role: "Pasante QA (Control de Calidad de Software)",
     company: "DATEC Ltda.",
     summary: "Pruebas funcionales y gestión de incidencias en Jira y Zephyr. Certificación oficial de la pasantía.",
+    solution: {
+      problem: "Validar el software antes de liberarlo y dar seguimiento a cada incidencia que aparecía.",
+      steps: [
+        "Diseño de casos de prueba y ejecución de pruebas funcionales.",
+        "Gestión del ciclo de vida de las incidencias en Jira y Zephyr.",
+        "Propuesta de mejoras continuas en las buenas prácticas de testing."
+      ],
+      result: "Certificado oficial de la pasantía y 0 regresiones funcionales en las pruebas.",
+      links: []
+    },
     badge: "Acreditación Oficial DATEC",
     period: "Diciembre 2024 – Marzo 2025",
     location: "Santa Cruz, Bolivia",
@@ -158,6 +200,16 @@ export const experienceEntries = [
     role: "Pasante de Desarrollo",
     company: "Hospital Oncológico Boliviano",
     summary: "Módulo de flujo documental en MVC, en uso real por el personal administrativo.",
+    solution: {
+      problem: "Dar trazabilidad al flujo de documentos internos de un hospital oncológico.",
+      steps: [
+        "Módulo de seguimiento de flujo documental con arquitectura MVC.",
+        "Soporte técnico continuo al personal administrativo.",
+        "Pruebas funcionales en el entorno operativo real."
+      ],
+      result: "Módulo en operación real para el personal administrativo y la trazabilidad médica.",
+      links: []
+    },
     badge: "Sector Salud & MVC",
     period: "Julio 2024 – Noviembre 2024",
     location: "Santa Cruz, Bolivia",
@@ -372,56 +424,214 @@ export const technologies = [
   { icon: "fa-brands fa-github", color: "#e2e8f0", name: "Git & GitHub", short: "Git · GitHub", detail: "Control de versiones, flujos GitFlow y colaboración en equipo", category: "tools" }
 ];
 
+// Proyectos con su solución. `links` solo lleva enlaces públicos; si está vacío,
+// el sitio ofrece "demo bajo pedido" por WhatsApp (los repositorios son privados).
 export const projects = [
   {
+    shortName: "CCEP Coin",
+    line: "VPS, Dokploy y SSL en producción",
     icon: "fa-solid fa-cloud-arrow-up",
     title: "CCEP Coin: Infraestructura VPS, Dokploy & Producción",
     description: "Despliegue a producción de plataforma web en servidor VPS Linux (ccepcoin.tech). Configuración de zonas DNS, subdominios, certificados SSL/HTTPS, integración continua con Git/GitHub y administración mediante Dokploy y Docker.",
     tags: ["VPS Linux", "Dokploy", "Docker", "DNS / SSL", "ccepcoin.tech", "Producción"],
     liveUrl: "https://ccepcoin.tech/",
     isLive: true,
-    statusLabel: "En Producción"
+    statusLabel: "En Producción",
+    problem: "Llevar una plataforma web corporativa a producción con dominio propio, HTTPS y despliegues repetibles.",
+    steps: [
+      "Servidor VPS Linux con Dokploy y Docker para administrar los despliegues.",
+      "Dominio, subdominios, registros DNS y certificados SSL/HTTPS con Let's Encrypt.",
+      "Código versionado en Git/GitHub y despliegue continuo desde el repositorio.",
+      "Mantenimiento y soporte del sitio en producción."
+    ],
+    result: "Sitio en producción con 99.98% de disponibilidad.",
+    links: [{ label: "Ver sitio en vivo", url: "https://ccepcoin.tech/" }]
   },
   {
+    shortName: "Construpanel",
+    line: "Landing 3D interactiva con scroll",
+    icon: "fa-solid fa-building",
+    title: "Construpanel Bolivia · Landing 3D",
+    description: "Landing para Construpanel Bolivia con escena 3D interactiva y animaciones por scroll, para presentar el sistema constructivo, sus datos técnicos y trabajos reales.",
+    tags: ["React", "Vite", "Three.js", "React Three Fiber", "Nginx"],
+    isLive: false,
+    statusLabel: "Web 3D",
+    problem: "Explicar un sistema constructivo técnico de forma visual y fácil de seguir para clientes.",
+    steps: [
+      "Escena 3D interactiva con React Three Fiber que muestra el sistema.",
+      "Animaciones por scroll con Motion para guiar la lectura de datos técnicos y trabajos reales.",
+      "Build de Vite servido con Nginx Alpine en contenedor, preparado para un VPS."
+    ],
+    result: "",
+    links: [
+      { label: "Ver demo en vivo", url: "https://construpanel.ccepcoin.tech/" },
+      { label: "Código en GitHub", url: "https://github.com/Mikishan65/construpanel" }
+    ]
+  },
+  {
+    shortName: "Sobremesa",
+    line: "Juegos de mesa para Android y tablet, en Godot",
+    icon: "fa-solid fa-dice",
+    title: "Sobremesa: juegos de mesa multijugador",
+    description: "App de juegos de mesa para Android, iPhone y tablets, desarrollada en Godot 4. Incluye tres juegos propios para 2 a 6 personas, duelos de tablero y clásicos de mesa con reglas y arte propios.",
+    tags: ["Godot 4", "Android", "Multijugador", "Juegos de mesa", "Mobile"],
+    isLive: false,
+    statusLabel: "Juego móvil",
+    problem: "Reunir varios juegos de mesa en una sola app para jugar en el mismo dispositivo o a distancia.",
+    steps: [
+      "Tres juegos propios (Cartas sin piedad, Faroles y Mercadito), más duelos de tablero y clásicos como Serpientes y escaleras.",
+      "Modos contra bots, pasar y jugar en el mismo dispositivo, o jugar en la misma Wi-Fi o por Internet.",
+      "Desarrollo en Godot 4.5.1 con una sola base de código para Android, iPhone y tablets."
+    ],
+    result: "",
+    links: [{ label: "Ver demo en vivo", url: "https://juegos.ccepcoin.tech/" }]
+  },
+  {
+    shortName: "Aymara-Voz",
+    line: "Traductor aymara ↔ español con voz, sin internet",
+    icon: "fa-solid fa-language",
+    title: "Aymara-Voz: Traductor IA en tiempo real",
+    description: "Aplicación bilingüe Aymara ↔ Español boliviano con traducción offline, captura de voz y lectura en voz alta. Proyecto de grado de la Licenciatura en Ingeniería de Sistemas (UDI).",
+    tags: ["Expo", "React Native", "NLLB", "Voz", "Offline"],
+    isLive: false,
+    statusLabel: "Proyecto de grado",
+    problem: "Traducir entre aymara y español boliviano sin depender de internet, y poder hablar y escuchar la traducción.",
+    steps: [
+      "Traducción local offline a partir de un diccionario y un corpus propio. La app consulta primero esta base.",
+      "Mejora opcional con el modelo NLLB (Hugging Face) y respaldo opcional de Google Translate cuando hay conexión.",
+      "Si los servicios externos no responden, la app vuelve a la traducción local sin interrumpir al usuario.",
+      "Voz: reconocimiento para dictar y síntesis para leer la traducción en voz alta."
+    ],
+    result: "Defensa de grado aprobada con 89/100 (Distinguido).",
+    links: [{ label: "Ver demo web", url: "https://aymara.ccepcoin.tech/" }]
+  },
+  {
+    shortName: "Ventas y almacén",
+    line: "Ventas, compras e inventario con facturación SIAT",
+    icon: "fa-solid fa-cash-register",
+    title: "Sistema de Ventas, Compras e Inventario (SIAT)",
+    description: "Sistema web de ventas, compras e inventario migrado a Django + Django REST Framework, PostgreSQL y React, con utilidades de facturación SIAT (Bolivia).",
+    tags: ["Django", "DRF", "PostgreSQL", "React", "SIAT"],
+    isLive: false,
+    statusLabel: "Web App",
+    problem: "Migrar un sistema de ventas y almacén a una arquitectura web moderna, con facturación compatible con el SIAT.",
+    steps: [
+      "Backend en Django y Django REST Framework con PostgreSQL; frontend en React 19 con Vite.",
+      "Módulos de ventas, compras, clientes, proveedores, productos y movimientos de inventario, con carga masiva y recálculo de stock.",
+      "Usuarios, roles y permisos, dashboard con KPIs y ranking de productos.",
+      "Utilidades SIAT: módulo 11, cálculo de CUF, XML de compra-venta y compresión gzip. Todo en Docker Compose."
+    ],
+    result: "Módulos del sistema original migrados a una arquitectura web con Docker Compose.",
+    links: [{ label: "Ver demo en vivo", url: "https://ventasdemo.ccepcoin.tech/" }]
+  },
+  {
+    shortName: "Flujo Vital",
+    line: "Flujo documental MVC para el sector salud",
     icon: "fa-solid fa-folder-tree",
     title: "Plataforma Web MVC & Flujo Documental Hospitalario",
     description: "Sistema web modular desarrollado bajo arquitectura MVC con panel administrativo, control de acceso por roles y trazabilidad de flujo documental para el sector salud.",
     tags: ["PHP", "MVC", "MySQL", "Seguridad", "API REST", "Testing"],
     isLive: false,
-    statusLabel: "Hospital Oncológico"
+    statusLabel: "Hospital Oncológico",
+    problem: "Dar trazabilidad a los documentos internos de un hospital oncológico, con acceso controlado por roles.",
+    steps: [
+      "Arquitectura MVC con panel administrativo y control de acceso por roles.",
+      "Módulo de seguimiento del flujo documental, con trazabilidad de cada documento.",
+      "Soporte técnico continuo y pruebas funcionales en el entorno operativo real."
+    ],
+    result: "En operación real para el personal administrativo.",
+    links: []
   },
   {
+    shortName: "Buen Match",
+    line: "App móvil con perfiles, chat y geolocalización",
     icon: "fa-solid fa-paw",
     title: "App Match para Mascotas (Mobile)",
     description: "Aplicación móvil desarrollada en React Native y Firebase que conecta dueños de mascotas mediante perfiles interactivos, chat en tiempo real y geolocalización.",
     tags: ["React Native", "Firebase", "Mobile App", "UI / UX", "Mobile"],
     isLive: false,
-    statusLabel: "Mobile App"
+    statusLabel: "Mobile App",
+    problem: "Conectar a dueños de mascotas según sus perfiles y permitirles hablar entre ellos desde el celular.",
+    steps: [
+      "Perfiles interactivos de mascotas y dueños.",
+      "Chat en tiempo real con Firebase.",
+      "Geolocalización para encontrar opciones cercanas."
+    ],
+    result: "",
+    links: []
   },
   {
+    shortName: "By Dosier",
+    line: "Reservas, pedidos e inventario en tiempo real",
     icon: "fa-solid fa-utensils",
     title: "Restaurante By Dosier",
     description: "Sistema web para reservas de mesas, gestión de pedidos y control de inventario en tiempo real para servicio gastronómico con interface reactiva.",
     tags: ["Web App", "JavaScript ES6+", "MySQL", "Bootstrap", "Frontend"],
     isLive: false,
-    statusLabel: "Web App"
+    statusLabel: "Web App",
+    problem: "Gestionar mesas, pedidos e inventario de un restaurante en un solo sistema.",
+    steps: [
+      "Reservas de mesas desde la interfaz.",
+      "Gestión de pedidos y control de inventario en tiempo real.",
+      "Interfaz reactiva con JavaScript ES6+ y Bootstrap, con datos en MySQL."
+    ],
+    result: "",
+    links: []
   },
   {
+    shortName: "Datos con orden",
+    line: "PostgreSQL y MySQL: procedimientos, vistas y triggers",
     icon: "fa-solid fa-database",
     title: "Arquitectura & Optimización de Bases de Datos",
     description: "Diseño y administración de bases de datos relacionales en PostgreSQL y MySQL con procedimientos almacenados, vistas indexadas, triggers y consultas analíticas.",
     tags: ["PostgreSQL", "MySQL", "BI", "Stored Procedures", "Optimización"],
     isLive: false,
-    statusLabel: "Database"
+    statusLabel: "Database",
+    problem: "Organizar la base de datos para que las consultas de negocio sean rápidas y confiables.",
+    steps: [
+      "Modelado relacional en PostgreSQL y MySQL.",
+      "Procedimientos almacenados, triggers y vistas indexadas.",
+      "Consultas analíticas para reportes de inteligencia de negocios."
+    ],
+    result: "",
+    links: []
   },
   {
+    shortName: "Stock en foco",
+    line: "Inventario y reportes en C# con SQL Server",
     icon: "fa-solid fa-boxes-stacked",
     title: "Sistema de Inventario & Reportes en C#",
     description: "Software de escritorio WinForms (.NET) conectado a SQL Server con generación automática de reportes estadísticos, gestión de almacén y control de stock.",
     tags: ["C#", ".NET", "SQL Server", "WinForms", "Desktop"],
     isLive: false,
-    statusLabel: "Desktop"
+    statusLabel: "Desktop",
+    problem: "Controlar el stock de un almacén y tener reportes estadísticos sin hacerlos a mano.",
+    steps: [
+      "Aplicación de escritorio en WinForms con .NET y C#.",
+      "Registro de productos y movimientos de almacén en SQL Server.",
+      "Generación automática de reportes estadísticos."
+    ],
+    result: "",
+    links: []
   }
+];
+
+// Servicios publicados en mi VPS (solo los que son públicos y demostrables).
+// Se muestran como ventanas con enlace; el estado se comprueba desde el navegador.
+export const liveServices = [
+  { name: "CCEP Coin", url: "https://ccepcoin.tech/", note: "Plataforma corporativa en producción", icon: "fa-solid fa-cloud-arrow-up", color: "#d7ef72" },
+  { name: "Construpanel", url: "https://construpanel.ccepcoin.tech/", note: "Landing 3D interactiva", icon: "fa-solid fa-building", color: "#ff5b35" },
+  { name: "Sobremesa", url: "https://juegos.ccepcoin.tech/", note: "Juegos de mesa multijugador", icon: "fa-solid fa-dice", color: "#e9e7df" },
+  { name: "Ventas y almacén", url: "https://ventasdemo.ccepcoin.tech/", note: "Ventas, compras e inventario", icon: "fa-solid fa-cash-register", color: "#d7ef72" },
+  { name: "Aymara-Voz", url: "https://aymara.ccepcoin.tech/", note: "Traductor aymara ↔ español", icon: "fa-solid fa-language", color: "#d7ef72" },
+  { name: "Préstamos (Suma)", url: "https://prestamos.ccepcoin.tech/", note: "Sistema de préstamos, migrado a Django y React", icon: "fa-solid fa-hand-holding-dollar", color: "#ff5b35" },
+  { name: "ERP Heroes", url: "https://heroes.ccepcoin.tech/", note: "ERP y punto de venta con recetas e inventario", icon: "fa-solid fa-cart-shopping", color: "#d7ef72" },
+  { name: "Billar", url: "https://billar.ccepcoin.tech/", note: "Mesas de billar, tiempo de juego y bar", icon: "fa-solid fa-circle-dot", color: "#e9e7df" },
+  { name: "Showroom 3D", url: "https://propuesta.ccepcoin.tech/", note: "Catálogo 3D, carrito y pedidos", icon: "fa-solid fa-cube", color: "#ff5b35" },
+  { name: "ERP CafeeEggtra", url: "https://propuestaventas.ccepcoin.tech/", note: "ERP y punto de venta con recetas", icon: "fa-solid fa-mug-hot", color: "#d7ef72" },
+  { name: "Menú por sucursales", url: "https://multisucursal.ccepcoin.tech/", note: "Carta digital con QR por sucursal", icon: "fa-solid fa-qrcode", color: "#e9e7df" },
+  { name: "Lector RSVP", url: "https://lectura.ccepcoin.tech/", note: "Lectura rápida palabra por palabra", icon: "fa-solid fa-book-open", color: "#ff5b35" },
+  { name: "Taller demo", url: "https://tallerdemo.ccepcoin.tech/", note: "Demo de taller", icon: "fa-solid fa-screwdriver-wrench", color: "#ff5b35" }
 ];
 
 export const stackSkills = [

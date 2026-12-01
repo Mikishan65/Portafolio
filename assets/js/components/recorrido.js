@@ -1,19 +1,15 @@
 import { experienceEntries, siteMeta } from "../data/portfolioData.js";
+import { renderSolution } from "./solucion.js";
 
-// Cada hito es una fila: fecha, rol, lugar y una frase. Los logros quedan plegados.
+// Cada hito es una fila: fecha, rol, lugar y una frase. Al abrirlo se ve cómo lo resolviste.
 function renderItem(entry) {
   const tags = entry.tags
-    .slice(0, 3)
+    .slice(0, 4)
     .map((tag) => `<span class="tag">${tag}</span>`)
     .join("");
 
-  const live = entry.liveUrl
-    ? `<a class="tag tag-live" href="${entry.liveUrl}" target="_blank" rel="noopener noreferrer">ccepcoin.tech ↗</a>`
-    : "";
-
-  const logros = entry.tasks.length
-    ? `<ul class="trail-logros">${entry.tasks.map((task) => `<li>${task}</li>`).join("")}</ul>`
-    : "";
+  // Solo el hito de la licenciatura tiene proyecto demostrable (se pide demo)
+  const demoTitle = entry.hito ? "Aymara-Voz" : undefined;
 
   return `
     <li class="trail-item${entry.hito ? " is-hito" : ""}">
@@ -28,8 +24,8 @@ function renderItem(entry) {
           <span class="trail-plus" aria-hidden="true">+</span>
         </summary>
         <div class="trail-body">
-          <div class="tags">${tags}${live}</div>
-          ${logros}
+          <div class="tags">${tags}</div>
+          ${renderSolution(entry, demoTitle)}
         </div>
       </details>
     </li>
@@ -41,6 +37,7 @@ export function createRecorrido() {
     <section id="recorrido" class="sec" data-build>
       <p class="kicker">01 · Recorrido</p>
       <h2 class="sec-title" data-split>Del código a <em>producción.</em></h2>
+      <p class="trail-hint">Toca cada hito para ver el problema, cómo lo resolví y el resultado.</p>
       <div class="trail">
         <span class="trail-rail" aria-hidden="true"></span>
         <ol class="trail-list">
