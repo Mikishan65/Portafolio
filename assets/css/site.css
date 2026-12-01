@@ -87,6 +87,15 @@ em { font-style: normal; }
   font-size: 11px;
   color: var(--acid);
 }
+.brand-avatar {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 25%;
+  border: 1.5px solid var(--acid);
+}
 .topnav { display: flex; gap: 22px; }
 .topnav a {
   font-family: var(--mono);
@@ -229,7 +238,7 @@ em { font-style: normal; }
 .mold {
   position: absolute;
   z-index: 3;
-  top: 8%;
+  top: 17%;
   right: var(--pad);
   width: clamp(180px, 22vw, 330px);
   aspect-ratio: 1;

@@ -4,7 +4,7 @@ export function createTopbar() {
   return `
     <header class="topbar">
       <a class="brand" href="#inicio" aria-label="Inicio de ${siteMeta.professionalName}">
-        <span class="brand-mark" aria-hidden="true">M/AC</span>
+        <img class="brand-avatar" src="${siteMeta.avatar}" alt="" width="34" height="34" decoding="async" />
         <span>${siteMeta.shortName}</span>
       </a>
       <nav class="topnav" aria-label="Secciones">
