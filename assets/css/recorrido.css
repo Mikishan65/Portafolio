@@ -1,0 +1,326 @@
+/* ============================================================
+   RECORRIDO Y CREDENCIALES — versión con menos texto.
+   El recorrido es el eje; el movimiento se mantiene (línea que se
+   dibuja al hacer scroll, tarjetas con respuesta al cursor, detalles
+   plegables). Colores de motion.css: ink, paper, acid, orange.
+   ============================================================ */
+
+/* ---------- Recorrido (experiencia) ---------- */
+.rec-section { padding-block: var(--sec); }
+.rec-head { margin-bottom: 4px; }
+
+.rec-list {
+  --rail: clamp(40px, 6vw, 72px);
+  position: relative;
+  list-style: none;
+  display: grid;
+  gap: clamp(20px, 3vw, 32px);
+  margin-top: clamp(32px, 5vw, 56px);
+  padding-left: var(--rail);
+}
+
+/* La línea del recorrido se dibuja cuando la lista entra en pantalla */
+.rec-list::before {
+  content: "";
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  bottom: 16px;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--acid), var(--orange));
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 1.4s var(--ease-out-expo);
+}
+.rec-list.is-visible::before { transform: scaleY(1); }
+
+.rec-item { position: relative; }
+
+/* Nodo centrado sobre la línea (línea en x = 16–18px, nodo de 34px → centro 17px) */
+.rec-node {
+  position: absolute;
+  left: calc(var(--rail) * -1);
+  top: 22px;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 2px solid var(--accent, var(--acid));
+  color: var(--accent, var(--acid));
+  font-size: 13px;
+}
+
+.rec-card {
+  padding: clamp(20px, 2.6vw, 30px);
+  border: 1px solid rgba(233, 231, 223, .14);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .02);
+  transition: transform .5s var(--ease-out-expo), border-color .3s ease, background-color .3s ease;
+}
+.rec-card:hover {
+  transform: translateX(6px);
+  border-color: var(--accent, var(--acid));
+}
+
+.rec-period {
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--accent, var(--acid));
+}
+.rec-role {
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(22px, 2.6vw, 30px);
+  line-height: 1.1;
+  color: var(--paper);
+}
+.rec-company {
+  margin-top: 6px;
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+.rec-company span { opacity: .75; }
+.rec-summary {
+  margin-top: 12px;
+  max-width: 62ch;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--paper);
+}
+
+.rec-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.rec-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border: 1px solid rgba(233, 231, 223, .2);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+.rec-live { border-color: var(--acid); color: var(--acid); }
+.rec-live:hover { background: var(--acid); color: var(--ink); }
+
+/* Logros plegables (dentro de cada hito) */
+.rec-more { margin-top: 14px; }
+.rec-more summary,
+.notes-more summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  color: var(--paper);
+}
+.rec-more summary::-webkit-details-marker,
+.notes-more summary::-webkit-details-marker { display: none; }
+.rec-more summary span,
+.notes-more summary span { transition: transform .3s var(--ease-out-expo); }
+.rec-more[open] summary span,
+.notes-more[open] summary span { transform: rotate(45deg); }
+
+.rec-more ul {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+.rec-more li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+.rec-more li::before {
+  content: "▹";
+  position: absolute;
+  left: 0;
+  color: var(--accent, var(--acid));
+}
+
+/* Hito destacado (licenciatura): bloque en acid */
+.rec-item.is-hito .rec-card { background: var(--acid); border-color: var(--acid); }
+.rec-item.is-hito .rec-period,
+.rec-item.is-hito .rec-role,
+.rec-item.is-hito .rec-company,
+.rec-item.is-hito .rec-summary { color: var(--ink); }
+.rec-item.is-hito .rec-chip { border-color: rgba(25, 26, 24, .35); color: var(--ink); }
+.rec-item.is-hito .rec-node { background: var(--acid); color: var(--ink); border-color: var(--ink); }
+
+.rec-cv {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: clamp(32px, 5vw, 48px);
+}
+
+/* ---------- Credenciales (certificaciones) ---------- */
+.cert-section { padding-block: var(--sec); }
+
+.cert-feature {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: clamp(18px, 3vw, 30px);
+  align-items: start;
+  padding: clamp(22px, 3.2vw, 38px);
+  border-radius: 22px;
+  background: var(--acid);
+  color: var(--ink);
+}
+.cert-feature-icon {
+  width: 68px;
+  height: 68px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--acid);
+  font-size: 26px;
+}
+.cert-feature-kicker {
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.cert-feature-title {
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(26px, 4vw, 44px);
+  line-height: 1.05;
+}
+.cert-feature-meta { margin-top: 10px; font-weight: 600; }
+.cert-feature-desc { margin-top: 10px; max-width: 60ch; }
+
+.cert-list {
+  list-style: none;
+  margin-top: clamp(24px, 4vw, 40px);
+  border-top: 1px solid rgba(233, 231, 223, .14);
+}
+.cert-row {
+  display: grid;
+  grid-template-columns: 170px 1fr auto;
+  gap: 16px;
+  align-items: baseline;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(233, 231, 223, .14);
+}
+.cert-row-date {
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  color: var(--text-muted);
+}
+.cert-row-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--paper);
+  transition: color .3s ease;
+}
+.cert-row:hover .cert-row-title { color: var(--acid); }
+.cert-row-issuer {
+  font-size: 13px;
+  color: var(--text-muted);
+  text-align: right;
+}
+
+/* ---------- Formación académica ---------- */
+.edu-section { padding-block: var(--sec); }
+
+.edu-list {
+  list-style: none;
+  border-top: 1px solid rgba(233, 231, 223, .14);
+}
+.edu-row {
+  display: grid;
+  grid-template-columns: 150px 1fr auto;
+  gap: 16px;
+  align-items: start;
+  padding: 22px 0;
+  border-bottom: 1px solid rgba(233, 231, 223, .14);
+}
+.edu-row-period {
+  padding-top: 5px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  color: var(--text-muted);
+}
+.edu-row-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(19px, 2.2vw, 24px);
+  line-height: 1.15;
+  color: var(--paper);
+}
+.edu-row-sub {
+  margin-top: 6px;
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+.edu-row-badge {
+  padding: 5px 11px;
+  border: 1px solid var(--acid);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  color: var(--acid);
+  white-space: nowrap;
+}
+
+.notes-more { margin-top: 28px; }
+.notes-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px 28px;
+  margin-top: 18px;
+}
+.notes-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+.notes-list strong {
+  min-width: 84px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--acid);
+}
+
+/* ---------- Móvil ---------- */
+@media (max-width: 599px) {
+  .rec-list { --rail: 30px; gap: 18px; }
+  .rec-list::before { left: 12px; }
+  .rec-node { width: 26px; height: 26px; top: 20px; font-size: 11px; }
+  .rec-card { padding: 18px 16px; border-radius: 16px; }
+  .rec-card:hover { transform: none; }
+  .rec-role { font-size: 21px; }
+  .rec-summary { font-size: 15px; }
+
+  .cert-feature { grid-template-columns: 1fr; }
+  .cert-feature-icon { width: 54px; height: 54px; font-size: 20px; }
+  .cert-row { grid-template-columns: 1fr; gap: 4px; }
+  .cert-row-issuer { text-align: left; }
+
+  .edu-row { grid-template-columns: 1fr; gap: 8px; }
+  .edu-row-badge { justify-self: start; }
+  .notes-list { grid-template-columns: 1fr; }
+}
