@@ -424,21 +424,96 @@ em { font-style: normal; }
 
 /* Stack */
 .stack { margin-top: clamp(36px, 6vh, 60px); }
-.chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  min-height: 40px;
-  padding: 0 16px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  font-size: 14px;
-  transition: background-color .25s, color .25s, border-color .25s;
+.stack-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 24px;
 }
-.chip i { color: var(--acid); }
-.chip:hover { background: var(--paper); color: var(--ink); border-color: var(--paper); }
-.chip:hover i { color: var(--orange); }
+.bubble-detail {
+  min-height: 1.4em;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Campo de burbujas: la física (js/modules/bubbles.js) las mueve dentro de este bloque */
+.bubbles {
+  position: relative;
+  height: clamp(340px, 62vh, 540px);
+  margin-top: 18px;
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.bubble {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  will-change: transform;
+}
+.bubble:active,
+.bubble.is-dragging { cursor: grabbing; }
+.bubble-body {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, rgba(233, 231, 223, .10), rgba(233, 231, 223, .02) 62%);
+  transition: border-color .25s, background-color .25s;
+}
+.bubble i {
+  font-size: clamp(20px, 2.2vw, 28px);
+  color: var(--c, var(--acid));
+}
+.bubble-label {
+  padding: 0 12%;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  line-height: 1.15;
+  letter-spacing: .05em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--paper);
+  pointer-events: none;
+}
+.bubble:hover .bubble-body { border-color: var(--acid); }
+.bubble.is-selected .bubble-body { background: var(--paper); border-color: var(--paper); }
+.bubble.is-selected .bubble-label { color: var(--ink); }
+.bubble.is-selected i { color: var(--ink); }
+.bubble:focus-visible { outline: none; }
+.bubble:focus-visible .bubble-body { outline: 2px solid var(--acid); outline-offset: 3px; }
+
+/* Movimiento reducido: las burbujas se acomodan en una cuadrícula estática */
+.bubbles.is-static {
+  height: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+  padding: 28px 0;
+}
+.bubbles.is-static .bubble { position: relative; width: 112px; height: 112px; }
+.bubbles.is-static .bubble-body { position: absolute; }
+
+@media (max-width: 720px) {
+  .bubbles { height: clamp(300px, 56vh, 420px); }
+  .bubble-label { font-size: 9.5px; }
+}
 
 /* Cierre: credenciales, formación y contacto */
 .degree {
@@ -643,7 +718,7 @@ em { font-style: normal; }
 .js-anim .trail-rail { transform: scaleX(0); }
 .js-anim .trail-item,
 .js-anim .work,
-.js-anim .chip,
+.js-anim .bubble-body,
 .js-anim .ch { opacity: 0; }
 .js-anim .degree { clip-path: inset(0 100% 0 0); }
 .js-anim .degree > *,

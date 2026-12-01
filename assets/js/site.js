@@ -1,5 +1,6 @@
 import { renderApp } from "./app.js";
 import { initBuilds } from "./modules/builds.js";
+import { initBubbles } from "./modules/bubbles.js";
 import { projectDetail } from "./components/trabajo.js";
 import { siteMeta } from "./data/portfolioData.js";
 
@@ -14,6 +15,7 @@ if (reduceMotion) {
 
 initClock();
 initMold();
+initBubbles(document);
 initCopyEmail();
 initProjectDialog();
 setCurrentYear();

@@ -344,91 +344,32 @@ export const academicHighlights = [
   }
 ];
 
+// Tecnologías del stack. Fuentes: CV egresado 2026, CV 2026, proyectos y experiencia.
+// `short` es la etiqueta de la burbuja; `detail` es lo que se muestra al tocarla.
 export const technologies = [
-  {
-    icon: "fa-brands fa-python",
-    color: "#306998",
-    name: "Python",
-    detail: "Certificado Cisco / Python Institute. Scripts, automatización y APIs",
-    category: "backend"
-  },
-  {
-    icon: "fa-brands fa-js",
-    color: "#f7df1e",
-    name: "JavaScript (ES6+)",
-    detail: "Certificado JS Institute. Frontend dinámico y manipulación del DOM",
-    category: "frontend"
-  },
-  {
-    icon: "fa-brands fa-php",
-    color: "#777bb4",
-    name: "PHP",
-    detail: "Arquitecturas MVC, backend modular y REST APIs",
-    category: "backend"
-  },
-  {
-    icon: "fa-brands fa-react",
-    color: "#2eaadf",
-    name: "React Native",
-    detail: "Desarrollo de aplicaciones móviles multiplataforma",
-    category: "frontend"
-  },
-  {
-    icon: "fa-brands fa-angular",
-    color: "#dd0031",
-    name: "Angular",
-    detail: "Aplicaciones SPA, componentes reactivos y servicios",
-    category: "frontend"
-  },
-  {
-    icon: "fa-brands fa-linux",
-    color: "#fcc624",
-    name: "Linux & VPS",
-    detail: "Administración de servidores, SSH, permisos y scripts",
-    category: "devops"
-  },
-  {
-    icon: "fa-solid fa-server",
-    color: "#00f2fe",
-    name: "Dokploy & Docker",
-    detail: "Despliegues continuos, contenedores y gestión cloud",
-    category: "devops"
-  },
-  {
-    icon: "fa-solid fa-network-wired",
-    color: "#049fd9",
-    name: "Redes Cisco (CCNA 1, 2, 3)",
-    detail: "Enrutamiento, switching, IPv4/IPv6 y topologías de red",
-    category: "devops"
-  },
-  {
-    icon: "fa-solid fa-globe",
-    color: "#4facfe",
-    name: "DNS & Dominios",
-    detail: "Gestión de zonas DNS, subdominios, SSL y hosting a producción",
-    category: "devops"
-  },
-  {
-    icon: "fa-solid fa-list-check",
-    color: "#ff0844",
-    name: "Jira & Zephyr",
-    detail: "Gestión de casos de prueba y ciclo de vida de bugs (QA)",
-    category: "qa"
-  },
-  {
-    icon: "fa-solid fa-database",
-    color: "#336791",
-    name: "PostgreSQL & MySQL",
-    detail: "Modelado relacional, triggers, stored procedures y optimización",
-    category: "database"
-  },
-  {
-    icon: "fa-brands fa-github",
-    color: "#e2e8f0",
-    name: "Git & GitHub",
-    detail: "Control de versiones, flujos GitFlow y colaboración en equipo",
-    category: "tools"
-  }
+  { icon: "fa-brands fa-python", color: "#306998", name: "Python", short: "Python", detail: "Certificado Cisco / Python Institute. Scripts, automatización y APIs", category: "backend" },
+  { icon: "fa-brands fa-js", color: "#f7df1e", name: "JavaScript (ES6+)", short: "JavaScript", detail: "Certificado JS Institute. Frontend dinámico y manipulación del DOM", category: "frontend" },
+  { icon: "fa-solid fa-code", color: "#3178c6", name: "TypeScript", short: "TypeScript", detail: "Tipado estático para aplicaciones web y móviles con React y Angular", category: "frontend" },
+  { icon: "fa-brands fa-react", color: "#61dafb", name: "React", short: "React", detail: "Interfaces reactivas y componentes reutilizables para la web", category: "frontend" },
+  { icon: "fa-brands fa-react", color: "#2eaadf", name: "React Native (Expo)", short: "React Native · Expo", detail: "Desarrollo de aplicaciones móviles multiplataforma con Expo", category: "frontend" },
+  { icon: "fa-brands fa-angular", color: "#dd0031", name: "Angular", short: "Angular", detail: "Aplicaciones SPA, componentes reactivos y servicios", category: "frontend" },
+  { icon: "fa-brands fa-php", color: "#777bb4", name: "PHP", short: "PHP", detail: "Arquitecturas MVC, backend modular y REST APIs", category: "backend" },
+  { icon: "fa-brands fa-laravel", color: "#ff2d20", name: "Laravel", short: "Laravel", detail: "Aplicaciones web MVC con PHP: rutas, modelos y APIs REST", category: "backend" },
+  { icon: "fa-brands fa-java", color: "#e76f00", name: "Java (Spring Boot)", short: "Java · Spring Boot", detail: "Servicios backend empresariales con Java y Spring Boot", category: "backend" },
+  { icon: "fa-brands fa-node-js", color: "#68a063", name: "Node.js", short: "Node.js", detail: "Backends y APIs REST con JavaScript en el servidor", category: "backend" },
+  { icon: "fa-solid fa-cubes", color: "#44b78b", name: "Django", short: "Django", detail: "Aplicaciones web en Python con el patrón MVT", category: "backend" },
+  { icon: "fa-brands fa-microsoft", color: "#8a6cf0", name: ".NET (C#)", short: ".NET · C#", detail: "Software de escritorio WinForms y servicios con .NET y C#", category: "backend" },
+  { icon: "fa-solid fa-fire", color: "#ffca28", name: "Firebase", short: "Firebase", detail: "Base de datos en tiempo real, chat y geolocalización para una app móvil", category: "backend" },
+  { icon: "fa-brands fa-bootstrap", color: "#a78bfa", name: "Bootstrap", short: "Bootstrap", detail: "Maquetación responsive rápida para interfaces web", category: "frontend" },
+  { icon: "fa-brands fa-linux", color: "#fcc624", name: "Linux & VPS", short: "Linux · VPS", detail: "Administración de servidores, SSH, permisos y scripts", category: "devops" },
+  { icon: "fa-brands fa-docker", color: "#2496ed", name: "Docker", short: "Docker", detail: "Contenedores para empaquetar y desplegar aplicaciones", category: "devops" },
+  { icon: "fa-solid fa-server", color: "#00f2fe", name: "Dokploy", short: "Dokploy", detail: "Despliegues continuos en VPS, con dominios y certificados SSL", category: "devops" },
+  { icon: "fa-solid fa-network-wired", color: "#049fd9", name: "Redes Cisco (CCNA 1, 2, 3)", short: "Cisco CCNA", detail: "Enrutamiento, switching, IPv4/IPv6 y topologías de red", category: "devops" },
+  { icon: "fa-solid fa-globe", color: "#4facfe", name: "DNS & Dominios", short: "DNS · SSL", detail: "Gestión de zonas DNS, subdominios, SSL y hosting a producción", category: "devops" },
+  { icon: "fa-solid fa-list-check", color: "#ff0844", name: "Jira & Zephyr", short: "Jira · Zephyr", detail: "Gestión de casos de prueba y ciclo de vida de bugs (QA)", category: "qa" },
+  { icon: "fa-solid fa-database", color: "#336791", name: "PostgreSQL & MySQL", short: "PostgreSQL · MySQL", detail: "Modelado relacional, triggers, stored procedures y optimización", category: "database" },
+  { icon: "fa-solid fa-database", color: "#cc2927", name: "SQL Server & SQLite", short: "SQL Server · SQLite", detail: "Bases de datos empresariales y embebidas, con consultas e índices", category: "database" },
+  { icon: "fa-brands fa-github", color: "#e2e8f0", name: "Git & GitHub", short: "Git · GitHub", detail: "Control de versiones, flujos GitFlow y colaboración en equipo", category: "tools" }
 ];
 
 export const projects = [

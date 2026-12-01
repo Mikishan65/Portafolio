@@ -10,6 +10,32 @@ const copy = [
   { name: "Stock en foco", line: "Inventario y reportes en C# con SQL Server" }
 ];
 
+const PAPER = "#e9e7df";
+
+// Colores muy oscuros (p. ej. el azul de Python) no se leen sobre la tinta: se usa papel.
+function readableColor(hex) {
+  const n = parseInt(hex.slice(1), 16);
+  const r = (n >> 16) & 255;
+  const g = (n >> 8) & 255;
+  const b = n & 255;
+  const luminance = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+  return luminance < 0.4 ? PAPER : hex;
+}
+
+const escapeAttr = (value) => String(value).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+
+function renderBubble(tech) {
+  const label = tech.short ?? tech.name;
+  return `
+    <button type="button" class="bubble" data-name="${escapeAttr(tech.name)}" data-detail="${escapeAttr(tech.detail)}" style="--c: ${readableColor(tech.color)};" aria-label="${escapeAttr(tech.name)}">
+      <span class="bubble-body">
+        <i class="${tech.icon}" aria-hidden="true"></i>
+        <span class="bubble-label">${label}</span>
+      </span>
+    </button>
+  `;
+}
+
 export function createTrabajo() {
   return `
     <section id="proyectos" class="sec" data-build>
@@ -33,10 +59,13 @@ export function createTrabajo() {
       </ul>
 
       <div class="stack">
-        <p class="kicker">Stack</p>
-        <ul class="chips">
-          ${technologies.map((t) => `<li class="chip"><i class="${t.icon}" aria-hidden="true"></i>${t.name}</li>`).join("")}
-        </ul>
+        <div class="stack-head">
+          <p class="kicker">Stack</p>
+          <p class="bubble-detail" aria-live="polite">Arrástralas o toca una para ver cómo la uso.</p>
+        </div>
+        <div class="bubbles" data-bubbles>
+          ${technologies.map(renderBubble).join("")}
+        </div>
       </div>
     </section>
   `;

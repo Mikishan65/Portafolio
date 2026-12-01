@@ -57,7 +57,7 @@ function buildProyectos(section) {
     .add({ targets: chars, opacity: [0, 1], translateY: [22, 0], duration: 600, delay: anime.stagger(20) })
     .add({ targets: section.querySelectorAll(".work"), opacity: [0, 1], translateY: [18, 0], duration: 650, delay: anime.stagger(90) }, "-=300")
     .add({
-      targets: section.querySelectorAll(".chip"),
+      targets: section.querySelectorAll(".bubble-body"),
       opacity: [0, 1],
       scale: [0.5, 1],
       rotate: [-12, 0],
