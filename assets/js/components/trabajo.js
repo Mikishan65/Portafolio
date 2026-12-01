@@ -15,23 +15,78 @@ function readableColor(hex) {
 
 const escapeAttr = (value) => String(value).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
-// Cuatro acabados de la paleta del sitio, rotando entre cartas
-const VARIANTS = ["v-orange", "v-acid", "v-paper", "v-ink"];
+// Acabados de la paleta: naranja, ácido, papel y oliva (combinan entre sí)
+const VARIANTS = ["v-orange", "v-acid", "v-paper", "v-olive"];
 
-function renderCard(project, i, total) {
+// Anillo de cartas: cada carta ocupa una posición del círculo (ver modules/ring.js)
+function renderRingCard(project, i) {
   return `
-    <div class="fan-slot" style="--i: ${i};">
-      <button type="button" class="fan-card ${VARIANTS[i % VARIANTS.length]}" data-project-open="${i}" aria-haspopup="dialog" aria-label="${escapeAttr(project.shortName)}: ver proyecto">
-        <span class="fan-top">
-          <span class="fan-n">0${i + 1}</span>
-          <span class="fan-status">${project.statusLabel}</span>
+    <div class="ring-item" style="--i: ${i};">
+      <button type="button" class="ring-card ${VARIANTS[i % VARIANTS.length]}" data-project-open="${i}" aria-haspopup="dialog" aria-label="${escapeAttr(project.shortName)}: ver proyecto">
+        <span class="ring-top">
+          <span class="ring-n">0${i + 1}</span>
+          <span class="ring-status">${project.statusLabel}</span>
         </span>
-        <i class="${project.icon} fan-icon" aria-hidden="true"></i>
-        <span class="fan-bottom">
-          <span class="fan-name">${project.shortName}</span>
-          <span class="fan-line">${project.line}</span>
-        </span>
+        <i class="${project.icon} ring-icon" aria-hidden="true"></i>
+        <span class="ring-name">${project.shortName}</span>
+        <span class="ring-line">${project.line}</span>
       </button>
+    </div>
+  `;
+}
+
+function renderRing(list) {
+  return `
+    <div class="ring" data-ring>
+      <div class="ring-stage" data-ring-stage>
+        <div class="ring-track" data-ring-track>
+          ${list.map(renderRingCard).join("")}
+        </div>
+      </div>
+      <div class="ring-controls">
+        <button type="button" class="ring-btn" data-ring-prev aria-label="Proyecto anterior">←</button>
+        <span class="ring-count" data-ring-count aria-live="polite">01 / ${String(list.length).padStart(2, "0")}</span>
+        <button type="button" class="ring-btn" data-ring-next aria-label="Proyecto siguiente">→</button>
+      </div>
+    </div>
+  `;
+}
+
+// Servicios en vivo: ventanas de navegador en dos filas que se desplazan en sentidos opuestos.
+// Las copias (aria-hidden) hacen el bucle continuo; solo las originales se comprueban y se enfocan.
+function renderLiveWindow(service, clone) {
+  const host = new URL(service.url).host;
+  const attrs = clone ? ' aria-hidden="true" tabindex="-1"' : ` data-ping="${service.url}"`;
+  return `
+    <a class="live-win" href="${service.url}" target="_blank" rel="noopener noreferrer" style="--c: ${service.color};"${attrs}>
+      <span class="live-bar" aria-hidden="true"><i></i><i></i><i></i><span class="live-url">${host}</span></span>
+      <span class="live-body"><i class="${service.icon}" aria-hidden="true"></i><strong>${service.name}</strong></span>
+      <span class="live-foot">
+        <span class="live-dot" data-state="checking" aria-hidden="true"></span>
+        <span class="live-state">…</span>
+      </span>
+    </a>
+  `;
+}
+
+function renderLive(services) {
+  const half = Math.ceil(services.length / 2);
+  const rows = [services.slice(0, half), services.slice(half)];
+  const row = (list, direction) => `
+    <div class="live-row ${direction}">
+      <div class="live-track">
+        ${list.map((s) => renderLiveWindow(s, false)).join("")}
+        ${list.map((s) => renderLiveWindow(s, true)).join("")}
+      </div>
+    </div>
+  `;
+  return `
+    <div class="live">
+      <p class="kicker">En vivo · mi VPS</p>
+      <div class="live-marquee">
+        ${row(rows[0], "to-left")}
+        ${row(rows[1], "to-right")}
+      </div>
     </div>
   `;
 }
@@ -49,18 +104,13 @@ function renderBubble(tech) {
 }
 
 export function createTrabajo() {
-  const total = projects.length;
   return `
     <section id="proyectos" class="sec" data-build>
       <p class="kicker">02 · Proyectos</p>
       <h2 class="sec-title" data-split>Trabajo <em>en movimiento.</em></h2>
 
-      <div class="fan" style="--mid: ${(total - 1) / 2};">
-        ${projects.map((project, i) => renderCard(project, i, total)).join("")}
-      </div>
-      <p class="fan-hint">Toca una carta para ver el problema, la solución y los enlaces.</p>
-
-      ${renderLive()}
+      ${renderRing(projects)}
+      ${renderLive(liveServices)}
 
       <div class="stack">
         <div class="stack-head">
@@ -72,43 +122,6 @@ export function createTrabajo() {
         </div>
       </div>
     </section>
-  `;
-}
-
-// Servicios en vivo: cada uno es una "ventana" de navegador con su dominio y enlace.
-function renderLive() {
-  const windows = liveServices
-    .map((service) => {
-      const host = new URL(service.url).host;
-      return `
-        <a class="live-win" href="${service.url}" target="_blank" rel="noopener noreferrer" data-ping="${service.url}" style="--c: ${service.color};">
-          <span class="live-bar" aria-hidden="true">
-            <i></i><i></i><i></i>
-            <span class="live-url">${host}</span>
-          </span>
-          <span class="live-body">
-            <i class="${service.icon}" aria-hidden="true"></i>
-            <strong>${service.name}</strong>
-            <small>${service.note}</small>
-          </span>
-          <span class="live-foot">
-            <span class="live-dot" data-state="checking" aria-hidden="true"></span>
-            <span class="live-state">Comprobando…</span>
-            <span class="live-go">Abrir ↗</span>
-          </span>
-        </a>
-      `;
-    })
-    .join("");
-
-  return `
-    <div class="live">
-      <div class="live-head">
-        <p class="kicker">En vivo · mi VPS</p>
-        <p class="live-hint">Proyectos publicados. Toca una ventana para abrirla.</p>
-      </div>
-      <div class="live-grid">${windows}</div>
-    </div>
   `;
 }
 

@@ -57,8 +57,8 @@ function buildRecorrido(section) {
   anime
     .timeline({ easing: EASE })
     .add({ targets: chars, opacity: [0, 1], translateY: [22, 0], duration: 600, delay: anime.stagger(20) })
-    .add({ targets: section.querySelector(".trail-rail"), scaleX: [0, 1], duration: 900, easing: "easeInOutCubic" }, "-=350")
-    .add({ targets: section.querySelectorAll(".trail-item"), opacity: [0, 1], translateX: [-26, 0], duration: 750, delay: anime.stagger(110) }, "-=650");
+    .add({ targets: section.querySelector(".term-win"), opacity: [0, 1], translateY: [24, 0], duration: 800 }, "-=350")
+    .add({ targets: section.querySelectorAll(".term-tab"), opacity: [0, 1], translateY: [10, 0], duration: 600, delay: anime.stagger(80) }, "-=500");
 }
 
 function buildProyectos(section) {
@@ -67,7 +67,7 @@ function buildProyectos(section) {
     .timeline({ easing: EASE })
     .add({ targets: chars, opacity: [0, 1], translateY: [22, 0], duration: 600, delay: anime.stagger(20) })
     .add({
-      targets: section.querySelectorAll(".fan-card"),
+      targets: section.querySelectorAll(".ring-card"),
       opacity: [0, 1],
       translateY: [70, 0],
       scale: [0.9, 1],

@@ -16,7 +16,7 @@ export function createCierre() {
       <article class="degree">
         <p class="degree-kicker">Titulación · ${featured.date}</p>
         <h3 class="degree-title">${featured.title}</h3>
-        <p class="degree-meta">${featured.description}</p>
+        <p class="degree-meta">Defensa aprobada · 89/100 · Distinguido</p>
       </article>
 
       <div class="edu">
