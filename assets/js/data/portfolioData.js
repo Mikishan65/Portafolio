@@ -6,6 +6,7 @@ export const siteMeta = {
   role: "Ingeniero de Sistemas | Desarrollador de Software & DevOps | QA Specialist",
   headline: "Desarrollo de software de alta calidad, infraestructura ágil y despliegues estables en producción",
   bio: "Egresado de Ingeniería de Sistemas de la Universidad para el Desarrollo y la Innovación (UDI), en etapa final de titulación. Experiencia práctica en desarrollo de software, aseguramiento de calidad (QA), infraestructura y despliegue de aplicaciones en producción. Poseo experiencia administrando servidores VPS, configuración de dominios y DNS, despliegue y gestión de aplicaciones mediante Dokploy, Git/GitHub y entornos Linux. He implementado proyectos web llevados a producción para clientes, participando desde la arquitectura e infraestructura hasta el despliegue, mantenimiento y soporte continuo.",
+  bioShort: "Ingeniero de Sistemas por la UDI (Licenciatura, defensa aprobada con 89/100). Desarrollo software, aseguro su calidad y lo llevo a producción sobre servidores VPS Linux.",
   location: "Santa Cruz, Bolivia (Urb. El Quior / Plan 3000)",
   locationShort: "Santa Cruz, Bolivia",
   englishLevel: "Inglés Intermedio (Formación Universitaria Avanzada)",
@@ -19,7 +20,7 @@ export const siteMeta = {
   linkedin: "https://www.linkedin.com/in/miguel-chavarria-2ba25429b/",
   portfolioUrl: "https://mikishan65.github.io/Portafolio/",
   avatar: "assets/profile-miguel.png",
-  cvUrl: "Doc/Miguel%20Angel%20Chavarria%20Coronado%20CV%202026.pdf",
+  cvUrl: "Doc/CV-Miguel-Egresado.pdf",
   cvFileName: "Miguel Angel Chavarria Coronado CV 2026.pdf"
 };
 
@@ -82,13 +83,27 @@ export const profilePillars = [
 
 export const experienceEntries = [
   {
+    id: "exp-udi",
+    hito: true,
+    icon: "fa-solid fa-user-graduate",
+    color: "#d7ef72",
+    role: "Licenciatura en Ingeniería de Sistemas",
+    company: "Universidad para el Desarrollo y la Innovación (UDI)",
+    period: "Noviembre 2026",
+    location: "Santa Cruz, Bolivia",
+    summary: "Defensa del proyecto de grado «Aymara-Voz: Traductor IA en tiempo real» aprobada con 89/100 (Distinguido).",
+    tasks: [],
+    tags: ["Proyecto de grado", "IA", "UDI"]
+  },
+  {
     id: "exp-ccepcoin",
     icon: "fa-solid fa-server",
     color: "#d7ef72",
     role: "Desarrollador de Software / DevOps Freelance",
     company: "Proyectos en Producción (ccepcoin.tech)",
+    summary: "Despliegue y mantenimiento de aplicaciones web en VPS Linux con Dokploy, Docker y SSL. Disponibilidad del 99.98%.",
     badge: "Producción & Cloud VPS",
-    period: "Marzo 2026 – Agosto 2026",
+    period: "Marzo 2026 – Noviembre 2026",
     location: "Santa Cruz, Bolivia",
     liveUrl: "https://ccepcoin.tech/",
     proof: "Despliegue activo en servidor VPS Linux con Dokploy v0.9, Docker y SSL con 99.98% de disponibilidad.",
@@ -106,6 +121,7 @@ export const experienceEntries = [
     color: "#ff5b35",
     role: "Pasante de Desarrollo",
     company: "Sofia MamaYaTech",
+    summary: "Desarrollo iterativo en equipo con Scrum: sprints, documentación y módulos corporativos.",
     badge: "Desarrollo Ágil & Scrum",
     period: "Junio 2025 – Diciembre 2025",
     location: "Santa Cruz, Bolivia",
@@ -123,6 +139,7 @@ export const experienceEntries = [
     color: "#00f2fe",
     role: "Pasante QA (Control de Calidad de Software)",
     company: "DATEC Ltda.",
+    summary: "Pruebas funcionales y gestión de incidencias en Jira y Zephyr. Certificación oficial de la pasantía.",
     badge: "Acreditación Oficial DATEC",
     period: "Diciembre 2024 – Marzo 2025",
     location: "Santa Cruz, Bolivia",
@@ -140,6 +157,7 @@ export const experienceEntries = [
     color: "#bbb5ec",
     role: "Pasante de Desarrollo",
     company: "Hospital Oncológico Boliviano",
+    summary: "Módulo de flujo documental en MVC, en uso real por el personal administrativo.",
     badge: "Sector Salud & MVC",
     period: "Julio 2024 – Noviembre 2024",
     location: "Santa Cruz, Bolivia",
@@ -154,8 +172,20 @@ export const experienceEntries = [
 
 export const certificationsList = [
   {
+    title: "Licenciatura en Ingeniería de Sistemas",
+    issuer: "Universidad para el Desarrollo y la Innovación (UDI)",
+    issuerShort: "UDI",
+    date: "26 Noviembre 2026",
+    icon: "fa-solid fa-user-graduate",
+    category: "Académico",
+    badgeColor: "#d7ef72",
+    featured: true,
+    description: "Defensa del proyecto de grado «Aymara-Voz: Traductor IA en tiempo real», aprobada con 89/100 (Distinguido)."
+  },
+  {
     title: "Fundamentos de Python 1",
     issuer: "Cisco Networking Academy & OpenEDG Python Institute / Universidad UDI",
+    issuerShort: "Cisco · OpenEDG",
     date: "09 Octubre 2025",
     icon: "fa-brands fa-python",
     category: "Programación & Backend",
@@ -165,6 +195,7 @@ export const certificationsList = [
   {
     title: "JavaScript Essentials 1",
     issuer: "Cisco Networking Academy & JS Institute",
+    issuerShort: "Cisco · JS Institute",
     date: "16 Mayo 2024",
     icon: "fa-brands fa-js",
     category: "Frontend & Web",
@@ -174,6 +205,7 @@ export const certificationsList = [
   {
     title: "CCNAv7: Introduction to Networks",
     issuer: "Cisco Networking Academy",
+    issuerShort: "Cisco",
     date: "08 Febrero 2023",
     icon: "fa-solid fa-network-wired",
     category: "Redes & Comunicaciones",
@@ -183,6 +215,7 @@ export const certificationsList = [
   {
     title: "IT Essentials: PC Hardware and Software",
     issuer: "Cisco Networking Academy",
+    issuerShort: "Cisco",
     date: "19 Julio 2022",
     icon: "fa-solid fa-microchip",
     category: "Infraestructura & Soporte",
@@ -192,6 +225,7 @@ export const certificationsList = [
   {
     title: "Certificado de Pasantía en Control de Calidad de Software",
     issuer: "DATEC Ltda.",
+    issuerShort: "DATEC Ltda.",
     date: "12 Marzo 2025",
     icon: "fa-solid fa-clipboard-check",
     category: "Aseguramiento de Calidad (QA)",
@@ -201,6 +235,7 @@ export const certificationsList = [
   {
     title: "UDI NextGEN 2025: Ciencia e Innovación Tecnológica",
     issuer: "Universidad para el Desarrollo y la Innovación (UDI)",
+    issuerShort: "UDI",
     date: "12 Noviembre 2025",
     icon: "fa-solid fa-lightbulb",
     category: "Innovación & Tecnología",
@@ -210,6 +245,7 @@ export const certificationsList = [
   {
     title: "Ciclo de Talleres de Actualización en Análisis Clínicos",
     issuer: "Univ. Autónoma Gabriel René Moreno (UAGRM / Oscar Nogales)",
+    issuerShort: "UAGRM",
     date: "31 Mayo 2025",
     icon: "fa-solid fa-microscope",
     category: "Formación Multidisciplinaria",
@@ -219,6 +255,7 @@ export const certificationsList = [
   {
     title: "Bachiller en Humanidades",
     issuer: "Unidad Educativa Boliviano Holandés / Juancito Pinto",
+    issuerShort: "Unidad Educativa",
     date: "Diciembre 2021",
     icon: "fa-solid fa-graduation-cap",
     category: "Educación Secundaria",
@@ -228,6 +265,7 @@ export const certificationsList = [
   {
     title: "Cursos de Robótica",
     issuer: "Fundación INFOCAL",
+    issuerShort: "INFOCAL",
     date: "Gestión 2016",
     icon: "fa-solid fa-robot",
     category: "Robótica & Electrónica",
@@ -240,10 +278,10 @@ export const educationEntries = [
   {
     icon: "fa-solid fa-building-columns",
     title: "Universidad para el Desarrollo y la Innovación (UDI)",
-    subtitle: "Ingeniería de Sistemas",
+    subtitle: "Licenciatura en Ingeniería de Sistemas",
     detail: "Egresado en etapa final de titulación. Plan de Estudios 360 culminado con 54 materias aprobadas. Hitos de excelencia en Taller de Grado I & II (99 pts), Práctica Laboral (99 pts) y Desarrollo Web (100 pts).",
     period: "2022 – 2026",
-    statusBadge: "Egresado / Titulación"
+    statusBadge: "Defensa aprobada · 89/100"
   },
   {
     icon: "fa-solid fa-school",

@@ -9,7 +9,7 @@ export function createContactSection() {
             <span class="contact-pill"><span class="live-blink" aria-hidden="true"></span> CONVERSEMOS</span>
             <h2 class="contact-title">HAGAMOS<br><em>QUE PASE.</em></h2>
             <p class="contact-subtitle">
-              Puedo unirme a tu equipo como Ingeniero de Software / QA / DevOps o ayudarte a desplegar tu infraestructura en producción.
+              Me sumo a tu equipo como Software / QA / DevOps, o te ayudo a llevar tu proyecto a producción.
             </p>
           </div>
 
@@ -21,7 +21,7 @@ export function createContactSection() {
               <div class="route-content">
                 <span class="route-badge">Empresas & Equipos</span>
                 <strong class="route-title">Incorporación a un Equipo de TI</strong>
-                <p class="route-desc">Disponible para roles de Desarrollador Full Stack, QA Engineer o DevOps en modalidades remota, híbrida o presencial.</p>
+                <p class="route-desc">Full Stack, QA o DevOps. Remoto, híbrido o presencial.</p>
                 <span class="route-cta">Enviar correo profesional <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
               </div>
             </a>
@@ -33,7 +33,7 @@ export function createContactSection() {
               <div class="route-content">
                 <span class="route-badge">Proyectos & Clientes</span>
                 <strong class="route-title">Desarrollo Web & Despliegue en VPS</strong>
-                <p class="route-desc">Aprovisionamiento de servidores Linux, Dokploy, Docker, dominios, SSL y soporte para proyectos que requieren estabilidad.</p>
+                <p class="route-desc">Servidores Linux, Dokploy, Docker, dominios y SSL, listos para producción.</p>
                 <span class="route-cta">Chatear por WhatsApp <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
               </div>
             </a>

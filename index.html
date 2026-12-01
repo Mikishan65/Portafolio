@@ -43,38 +43,30 @@
     <!-- Tipografía Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Anybody:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800&family=Inclusive+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Azeret+Mono:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Anybody:wght@700;800;900&family=Inclusive+Sans:wght@400;500;600&family=Azeret+Mono:wght@500;700&display=swap" rel="stylesheet" />
 
-    <!-- FontAwesome 6 -->
-    <!-- Carga sin bloquear el primer render (el hero no depende de iconos) -->
-    <link
-      rel="preload"
-      as="style"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-      onload="this.onload=null;this.rel='stylesheet'"
-    />
-    <noscript>
-      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-    </noscript>
+    <!-- FontAwesome 6 (iconos de tecnologías) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
-    <!-- Estilos Principales -->
-    <link rel="stylesheet" href="assets/css/styles.css" />
-    <link rel="stylesheet" href="assets/css/motion.css" />
-    <link rel="stylesheet" href="assets/css/refine.css" />
+    <!-- Estado inicial de las construcciones: solo si el usuario no pide movimiento reducido -->
+    <script>
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("js-anim");
+      }
+    </script>
+
+    <link rel="stylesheet" href="assets/css/site.css" />
   </head>
 
   <body>
-    <div class="scroll-progress" aria-hidden="true"><span></span></div>
     <div id="app"></div>
 
     <noscript>
-      <p class="noscript-message" style="margin:0;padding:24px;text-align:center;color:#fff;background:#0C0E14;">
-        Este portafolio necesita JavaScript para mostrar el contenido interactivo y la experiencia visual completa.
-      </p>
+      <p class="noscript-message">Este portafolio necesita JavaScript para mostrar la experiencia completa. El contenido principal también está disponible en el CV en PDF.</p>
     </noscript>
 
-    <script src="assets/js/vendor/gsap.min.js" defer></script>
-    <script src="assets/js/vendor/ScrollTrigger.min.js" defer></script>
-    <script type="module" src="assets/js/main.js"></script>
+    <!-- Anime.js 3.2.2 (cdnjs): construcción de cada sección al entrar en pantalla -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js" defer></script>
+    <script type="module" src="assets/js/site.js"></script>
   </body>
 </html>

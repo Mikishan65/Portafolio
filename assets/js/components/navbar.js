@@ -1,8 +1,8 @@
 import { siteMeta } from "../data/portfolioData.js";
 
 const primaryNav = [
+  { id: "experience", label: "Recorrido" },
   { id: "projects", label: "Proyectos" },
-  { id: "experience", label: "Trayectoria" },
   { id: "about", label: "Perfil" },
   { id: "technologies", label: "Stack" },
   { id: "certifications", label: "Certificaciones" },

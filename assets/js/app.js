@@ -1,33 +1,29 @@
-import { createCertificationsSection } from "./components/certifications.js";
-import { createContactSection } from "./components/contact.js";
-import { createEducationSection } from "./components/education.js";
-import { createExperienceSection } from "./components/experience.js";
+import { createCierre } from "./components/cierre.js";
 import { createFooter } from "./components/footer.js";
 import { createHero } from "./components/hero.js";
-import { createHighlightsSection } from "./components/highlights.js";
-import { createNavbar } from "./components/navbar.js";
-import { createProjectsSection } from "./components/projects.js";
-import { createManifesto, createPlayground, createMotionAbout } from "./components/motionSections.js";
+import { createRecorrido } from "./components/recorrido.js";
+import { createTopbar } from "./components/topbar.js";
+import { createTrabajo } from "./components/trabajo.js";
 
+// Cuatro bloques: hero, recorrido, proyectos + stack, credenciales + contacto.
 export function renderApp(rootElement) {
   if (!rootElement) return;
 
   rootElement.innerHTML = `
-    ${createNavbar()}
-    ${createHero()}
-
-    <main id="main-content">
-      ${createManifesto()}
-      ${createProjectsSection()}
-      ${createExperienceSection()}
-      ${createMotionAbout()}
-      ${createPlayground()}
-      ${createCertificationsSection()}
-      ${createEducationSection()}
-      <details class="more-profile"><summary>Más sobre mi forma de trabajar <span>+</span></summary>${createHighlightsSection()}</details>
-      ${createContactSection()}
+    ${createTopbar()}
+    <main id="main">
+      ${createHero()}
+      ${createRecorrido()}
+      ${createTrabajo()}
+      ${createCierre()}
     </main>
-
     ${createFooter()}
+
+    <dialog id="project-dialog" class="dialog" aria-labelledby="project-dialog-title">
+      <div class="dialog-inner">
+        <button type="button" class="dialog-close" aria-label="Cerrar">×</button>
+        <div id="project-dialog-content"></div>
+      </div>
+    </dialog>
   `;
 }
